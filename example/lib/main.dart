@@ -8,26 +8,28 @@ import 'package:flutter_echarts/flutter_echarts.dart';
 
 import 'liquid_script.dart' show liquidScript;
 import 'gl_script.dart' show glScript;
-import 'dark_theme_script.dart' show darkThemeScript;
+import 'dark_theme_script.dart' as dark_theme show darkThemeScript;
 
 // final display = createDisplay(decimal: 2);
 
-void main() => runApp(MyApp());
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: MyHomePage(),
+      home: const MyHomePage(),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  MyHomePage({Key? key}) : super(key: key);
+  const MyHomePage({Key? key}) : super(key: key);
 
   @override
   _MyHomePageState createState() => _MyHomePageState();
@@ -41,7 +43,7 @@ class _MyHomePageState extends State<MyHomePage> {
   ];
 
   getData1() async {
-    await Future.delayed(Duration(seconds: 4));
+    await Future.delayed(const Duration(seconds: 4));
 
     const dataObj = [
       {
@@ -74,8 +76,8 @@ class _MyHomePageState extends State<MyHomePage> {
       }
     ];
 
-    this.setState(() {
-      this._data1 = dataObj;
+    setState(() {
+      _data1 = dataObj;
     });
   }
 
@@ -83,7 +85,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
 
-    this.getData1();
+    getData1();
   }
 
   @override
@@ -91,20 +93,22 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       key: _scaffoldKey,
       appBar: AppBar(
-        title: Text('Echarts Demon'),
+        title: const Text('Echarts Demon'),
       ),
       body: SingleChildScrollView(
         child: Center(
           child: Column(
             children: <Widget>[
-              Padding(
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
                 child: Text('Reactive updating and tap event',
                     style: TextStyle(fontSize: 20)),
-                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
               ),
-              Text('- data will be fetched in a few seconds'),
-              Text('- tap the bar and trigger the snack'),
-              Container(
+              const Text('- data will be fetched in a few seconds'),
+              const Text('- tap the bar and trigger the snack'),
+              SizedBox(
+                width: 300,
+                height: 250,
                 child: Echarts(
                   option: '''
                     {
@@ -229,18 +233,18 @@ class _MyHomePageState extends State<MyHomePage> {
                     // }
                   },
                 ),
-                width: 300,
-                height: 250,
               ),
-              Padding(
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
                 child: Text('Using WebGL for 3D charts',
                     style: TextStyle(fontSize: 20)),
-                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
               ),
-              Text('- chart capture all gestures'),
-              Container(
+              const Text('- chart capture all gestures'),
+              SizedBox(
+                width: 300,
+                height: 250,
                 child: Echarts(
-                  extensions: [glScript],
+                  extensions: const [glScript],
                   captureAllGestures: true,
                   option: '''
                     {
@@ -308,16 +312,16 @@ class _MyHomePageState extends State<MyHomePage> {
                     }
                   ''',
                 ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
+                child: Text('Dark Theme', style: TextStyle(fontSize: 20)),
+              ),
+              SizedBox(
                 width: 300,
                 height: 250,
-              ),
-              Padding(
-                child: Text('Dark Theme', style: TextStyle(fontSize: 20)),
-                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
-              ),
-              Container(
                 child: Echarts(
-                  extensions: [darkThemeScript],
+                  extensions: const [dark_theme.darkThemeScript],
                   theme: 'dark',
                   option: '''
                     {
@@ -372,15 +376,15 @@ class _MyHomePageState extends State<MyHomePage> {
                     }
                   ''',
                 ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
+                child: Text('Data zoom', style: TextStyle(fontSize: 20)),
+              ),
+              const Text('- chart capture all gestures'),
+              SizedBox(
                 width: 300,
                 height: 250,
-              ),
-              Padding(
-                child: Text('Data zoom', style: TextStyle(fontSize: 20)),
-                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
-              ),
-              Text('- chart capture all gestures'),
-              Container(
                 child: Echarts(
                   captureAllGestures: true,
                   extraScript: '''
@@ -464,16 +468,16 @@ class _MyHomePageState extends State<MyHomePage> {
                     }
                   ''',
                 ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 0),
+                child: Text('Using extension', style: TextStyle(fontSize: 20)),
+              ),
+              SizedBox(
                 width: 300,
                 height: 250,
-              ),
-              Padding(
-                child: Text('Using extension', style: TextStyle(fontSize: 20)),
-                padding: EdgeInsets.fromLTRB(0, 40, 0, 0),
-              ),
-              Container(
                 child: Echarts(
-                  extensions: [liquidScript],
+                  extensions: const [liquidScript],
                   option: '''
                     {
                       series: [{
@@ -483,8 +487,6 @@ class _MyHomePageState extends State<MyHomePage> {
                     }
                   ''',
                 ),
-                width: 300,
-                height: 250,
               ),
             ],
           ),
