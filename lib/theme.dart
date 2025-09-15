@@ -123,50 +123,20 @@ const darkThemeScript = r'''
             }
         },
         dataZoom: {
-            borderColor: '#71708A',
-            textStyle: {
-                color: contrastColor
-            },
-            brushStyle: {
-                color: 'rgba(135,163,206,0.3)'
-            },
-            handleStyle: {
-                color: '#353450',
-                borderColor: '#C5CBE3'
-            },
-            moveHandleStyle: {
-                color: '#B0B6C3',
-                opacity: 0.3
-            },
-            fillerColor: 'rgba(135,163,206,0.2)',
-            emphasis: {
-                handleStyle: {
-                    borderColor: '#91B7F2',
-                    color: '#4D587D'
-                },
-                moveHandleStyle: {
-                    color: '#636D9A',
-                    opacity: 0.7
-                }
-            },
-            dataBackground: {
-                lineStyle: {
-                    color: '#71708A',
-                    width: 1
-                },
-                areaStyle: {
-                    color: '#71708A'
-                }
-            },
-            selectedDataBackground: {
-                lineStyle: {
-                    color: '#87A3CE'
-                },
-                areaStyle: {
-                    color: '#87A3CE'
-                }
-            }
-        },
+           type: 'slider',
+    backgroundColor: '#1f1f1f',
+    dataBackground: {
+      lineStyle: { color: '#555' },
+      areaStyle: { color: '#2a2a2a' }
+    },
+    fillerColor: 'rgba(200,200,200,0.2)',
+    borderColor: '#444',
+    handleStyle: {
+      color: '#aaa',
+      borderColor: '#888'
+    },
+       textStyle: { color: contrastColor }
+  },
         visualMap: {
             textStyle: {
                 color: contrastColor
@@ -329,9 +299,19 @@ const lightThemeScript = r'''
         },
 
         dataZoom: {
-            dataBackgroundColor: '#efefff',
-            fillerColor: 'rgba(182,162,222,0.2)',
-            handleColor: textColor
+          type: 'slider',
+    backgroundColor: '#f0f0f0',
+    dataBackground: {
+      lineStyle: { color: '#aaa' },
+      areaStyle: { color: '#ddd' }
+    },
+    fillerColor: 'rgba(0,0,0,0.1)',
+    borderColor: '#ccc',
+    handleStyle: {
+      color: '#fff',
+      borderColor: '#aaa'
+    },
+    textStyle: { color: textColor }
         },
 
         grid: {
