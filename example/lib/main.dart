@@ -293,135 +293,135 @@ class _MyHomePageState extends State<MyHomePage> {
   ]
 }
 '''),
-              )
-              //           Container(
-              //             child: Echarts(
-              //               option: '''
-              //                 {
-              //                   dataset: {
-              //                     dimensions: ['name', 'value'],
-              //                     source: ${jsonEncode(_data1)},
-              //                   },
-              //                   color: ['#3398DB'],
-              //                   legend: {
-              //                     data: ['直接访问', '背景'],
-              //                     show: false,
-              //                   },
-              //                   grid: {
-              //                     left: '0%',
-              //                     right: '0%',
-              //                     bottom: '5%',
-              //                     top: '7%',
-              //                     height: '85%',
-              //                     containLabel: true,
-              //                     z: 22,
-              //                   },
-              //                   xAxis: [{
-              //                     type: 'category',
-              //                     gridIndex: 0,
-              //                     axisTick: {
-              //                       show: false,
-              //                     },
-              //                     axisLine: {
-              //                       lineStyle: {
-              //                         color: '#0c3b71',
-              //                       },
-              //                     },
-              //                     axisLabel: {
-              //                       show: true,
-              //                       color: 'rgb(170,170,170)',
-              //                       formatter: function xFormatter(value, index) {
-              //                         if (index === 6) {
-              //                           return `\${value}\\n*`;
-              //                         }
-              //                         return value;
-              //                       },
-              //                     },
-              //                   }],
-              //                   yAxis: {
-              //                     type: 'value',
-              //                     gridIndex: 0,
-              //                     splitLine: {
-              //                       show: false,
-              //                     },
-              //                     axisTick: {
-              //                         show: false,
-              //                     },
-              //                     axisLine: {
-              //                       lineStyle: {
-              //                         color: '#0c3b71',
-              //                       },
-              //                     },
-              //                     axisLabel: {
-              //                       color: 'rgb(170,170,170)',
-              //                     },
-              //                     splitNumber: 12,
-              //                     splitArea: {
-              //                       show: true,
-              //                       areaStyle: {
-              //                         color: ['rgba(250,250,250,0.0)', 'rgba(250,250,250,0.05)'],
-              //                       },
-              //                     },
-              //                   },
-              //                   series: [{
-              //                     name: '合格率',
-              //                     type: 'bar',
-              //                     barWidth: '50%',
-              //                     xAxisIndex: 0,
-              //                     yAxisIndex: 0,
-              //                     itemStyle: {
-              //                       normal: {
-              //                         barBorderRadius: 5,
-              //                         color: {
-              //                           type: 'linear',
-              //                           x: 0,
-              //                           y: 0,
-              //                           x2: 0,
-              //                           y2: 1,
-              //                           colorStops: [
-              //                             {
-              //                               offset: 0, color: '#00feff',
-              //                             },
-              //                             {
-              //                               offset: 1, color: '#027eff',
-              //                             },
-              //                             {
-              //                               offset: 1, color: '#0286ff',
-              //                             },
-              //                           ],
-              //                         },
-              //                       },
-              //                     },
-              //                     zlevel: 11,
-              //                   }],
-              //                 }
-              //               ''',
-              //               extraScript: '''
-              //                 chart.on('click', (params) => {
-              //                   if(params.componentType === 'series') {
-              //                     Messager.postMessage(JSON.stringify({
-              //                       type: 'select',
-              //                       payload: params.dataIndex,
-              //                     }));
-              //                   }
-              //                 });
-              //               ''',
-              //               onMessage: (String message) {
-              //                 // Map<String, Object> messageAction = jsonDecode(message);
-              //                 // print(messageAction);
-              //                 // if (messageAction['type'] == 'select') {
-              //                 //   final item = _data1[messageAction['payload']];
-              //                 //   _scaffoldKey.currentState.showSnackBar(
-              //                 //     SnackBar(
-              //                 //       content: Text(item['name'].toString() + ': ' + display(item['value'])),
-              //                 //       duration: Duration(seconds: 2),
-              //                 //     ));
-              //                 // }
-              //               },
-              //             ),
-              //             width: 300,
-              //             height: 250,
-              //           ),
+              ),
+              Container(
+                child: Echarts(
+                  option: '''
+                              {
+                                dataset: {
+                                  dimensions: ['name', 'value'],
+                                  source: ${jsonEncode(_data1)},
+                                },
+                                color: ['#3398DB'],
+                                legend: {
+                                  data: ['直接访问', '背景'],
+                                  show: false,
+                                },
+                                grid: {
+                                  left: '0%',
+                                  right: '0%',
+                                  bottom: '5%',
+                                  top: '7%',
+                                  height: '85%',
+                                  containLabel: true,
+                                  z: 22,
+                                },
+                                xAxis: [{
+                                  type: 'category',
+                                  gridIndex: 0,
+                                  axisTick: {
+                                    show: false,
+                                  },
+                                  axisLine: {
+                                    lineStyle: {
+                                      color: '#0c3b71',
+                                    },
+                                  },
+                                  axisLabel: {
+                                    show: true,
+                                    color: 'rgb(170,170,170)',
+                                    formatter: function xFormatter(value, index) {
+                                      if (index === 6) {
+                                        return `\${value}\\n*`;
+                                      }
+                                      return value;
+                                    },
+                                  },
+                                }],
+                                yAxis: {
+                                  type: 'value',
+                                  gridIndex: 0,
+                                  splitLine: {
+                                    show: false,
+                                  },
+                                  axisTick: {
+                                      show: false,
+                                  },
+                                  axisLine: {
+                                    lineStyle: {
+                                      color: '#0c3b71',
+                                    },
+                                  },
+                                  axisLabel: {
+                                    color: 'rgb(170,170,170)',
+                                  },
+                                  splitNumber: 12,
+                                  splitArea: {
+                                    show: true,
+                                    areaStyle: {
+                                      color: ['rgba(250,250,250,0.0)', 'rgba(250,250,250,0.05)'],
+                                    },
+                                  },
+                                },
+                                series: [{
+                                  name: '合格率',
+                                  type: 'bar',
+                                  barWidth: '50%',
+                                  xAxisIndex: 0,
+                                  yAxisIndex: 0,
+                                  itemStyle: {
+                                    normal: {
+                                      barBorderRadius: 5,
+                                      color: {
+                                        type: 'linear',
+                                        x: 0,
+                                        y: 0,
+                                        x2: 0,
+                                        y2: 1,
+                                        colorStops: [
+                                          {
+                                            offset: 0, color: '#00feff',
+                                          },
+                                          {
+                                            offset: 1, color: '#027eff',
+                                          },
+                                          {
+                                            offset: 1, color: '#0286ff',
+                                          },
+                                        ],
+                                      },
+                                    },
+                                  },
+                                  zlevel: 11,
+                                }],
+                              }
+                            ''',
+                  extraScript: '''
+                              chart.on('click', (params) => {
+                                if(params.componentType === 'series') {
+                                  Messager.postMessage(JSON.stringify({
+                                    type: 'select',
+                                    payload: params.dataIndex,
+                                  }));
+                                }
+                              });
+                            ''',
+                  onMessage: (String message) {
+                    // Map<String, Object> messageAction = jsonDecode(message);
+                    // print(messageAction);
+                    // if (messageAction['type'] == 'select') {
+                    //   final item = _data1[messageAction['payload']];
+                    //   _scaffoldKey.currentState.showSnackBar(
+                    //     SnackBar(
+                    //       content: Text(item['name'].toString() + ': ' + display(item['value'])),
+                    //       duration: Duration(seconds: 2),
+                    //     ));
+                    // }
+                  },
+                ),
+                width: 300,
+                height: 250,
+              ),
               //           Padding(
               //             child: Text('Using WebGL for 3D charts',
               //                 style: TextStyle(fontSize: 20)),
@@ -499,70 +499,70 @@ class _MyHomePageState extends State<MyHomePage> {
               //               ''',
               //             ),
               //           ),
-              //           const Padding(
-              //             padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
-              //             child: Text('Dark Theme', style: TextStyle(fontSize: 20)),
-              //           ),
-              //           SizedBox(
-              //             width: 300,
-              //             height: 250,
-              //             child: Echarts(
-              //               extensions: const [dark_theme.darkThemeScript],
-              //               theme: 'dark',
-              //               option: '''
-              //                 {
-              //                   legend: {
-              //                     data: ['Visit', 'Market', 'Ad', 'Video', 'Search']
-              //                   },
-              //                   grid: {
-              //                     left: '3%',
-              //                     right: '8%',
-              //                     bottom: '3%',
-              //                     containLabel: true
-              //                   },
-              //                   xAxis: {
-              //                     type: 'value'
-              //                   },
-              //                   yAxis: {
-              //                     type: 'category',
-              //                     data: ['Day1', 'Day2', 'Day3', 'Day4', 'Day5', 'Day6', 'Day7']
-              //                   },
-              //                   series: [
-              //                     {
-              //                       name: 'Visit',
-              //                       type: 'bar',
-              //                       stack: 'total',
-              //                       data: [320, 302, 301, 334, 390, 330, 320]
-              //                     },
-              //                     {
-              //                       name: 'Market',
-              //                       type: 'bar',
-              //                       stack: 'total',
-              //                       data: [120, 132, 101, 134, 90, 230, 210]
-              //                     },
-              //                     {
-              //                       name: 'Ad',
-              //                       type: 'bar',
-              //                       stack: 'total',
-              //                       data: [220, 182, 191, 234, 290, 330, 310]
-              //                     },
-              //                     {
-              //                       name: 'Video',
-              //                       type: 'bar',
-              //                       stack: 'total',
-              //                       data: [150, 212, 201, 154, 190, 330, 410]
-              //                     },
-              //                     {
-              //                       name: 'Search',
-              //                       type: 'bar',
-              //                       stack: 'total',
-              //                       data: [820, 832, 901, 934, 1290, 1330, 1320]
-              //                     }
-              //                   ]
-              //                 }
-              //               ''',
-              //             ),
-              //           ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
+                child: Text('Dark Theme', style: TextStyle(fontSize: 20)),
+              ),
+              SizedBox(
+                width: 300,
+                height: 250,
+                child: Echarts(
+                  extensions: const [dark_theme.darkThemeScript],
+                  theme: 'dark',
+                  option: '''
+                              {
+                                legend: {
+                                  data: ['Visit', 'Market', 'Ad', 'Video', 'Search']
+                                },
+                                grid: {
+                                  left: '3%',
+                                  right: '8%',
+                                  bottom: '3%',
+                                  containLabel: true
+                                },
+                                xAxis: {
+                                  type: 'value'
+                                },
+                                yAxis: {
+                                  type: 'category',
+                                  data: ['Day1', 'Day2', 'Day3', 'Day4', 'Day5', 'Day6', 'Day7']
+                                },
+                                series: [
+                                  {
+                                    name: 'Visit',
+                                    type: 'bar',
+                                    stack: 'total',
+                                    data: [320, 302, 301, 334, 390, 330, 320]
+                                  },
+                                  {
+                                    name: 'Market',
+                                    type: 'bar',
+                                    stack: 'total',
+                                    data: [120, 132, 101, 134, 90, 230, 210]
+                                  },
+                                  {
+                                    name: 'Ad',
+                                    type: 'bar',
+                                    stack: 'total',
+                                    data: [220, 182, 191, 234, 290, 330, 310]
+                                  },
+                                  {
+                                    name: 'Video',
+                                    type: 'bar',
+                                    stack: 'total',
+                                    data: [150, 212, 201, 154, 190, 330, 410]
+                                  },
+                                  {
+                                    name: 'Search',
+                                    type: 'bar',
+                                    stack: 'total',
+                                    data: [820, 832, 901, 934, 1290, 1330, 1320]
+                                  }
+                                ]
+                              }
+                            ''',
+                ),
+              ),
               //           const Padding(
               //             padding: EdgeInsets.fromLTRB(0, 40, 0, 20),
               //             child: Text('Data zoom', style: TextStyle(fontSize: 20)),
@@ -655,25 +655,25 @@ class _MyHomePageState extends State<MyHomePage> {
               //               ''',
               //             ),
               //           ),
-              //           const Padding(
-              //             padding: EdgeInsets.fromLTRB(0, 40, 0, 0),
-              //             child: Text('Using extension', style: TextStyle(fontSize: 20)),
-              //           ),
-              //           SizedBox(
-              //             width: 300,
-              //             height: 250,
-              //             child: Echarts(
-              //               extensions: const [liquidScript],
-              //               option: '''
-              //                 {
-              //                   series: [{
-              //                       type: 'liquidFill',
-              //                       data: [0.6]
-              //                   }]
-              //                 }
-              //               ''',
-              //             ),
-              // ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(0, 40, 0, 0),
+                child: Text('Using extension', style: TextStyle(fontSize: 20)),
+              ),
+              SizedBox(
+                width: 300,
+                height: 250,
+                child: Echarts(
+                  extensions: const [liquidScript],
+                  option: '''
+                              {
+                                series: [{
+                                    type: 'liquidFill',
+                                    data: [0.6]
+                                }]
+                              }
+                            ''',
+                ),
+              ),
             ],
           ),
         ),

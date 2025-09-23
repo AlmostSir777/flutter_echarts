@@ -165,6 +165,24 @@ class EchartsState extends State<Echarts> with WidgetsBindingObserver {
     }
   }
 
+  static const String resizeScript = '''
+   // Use a named handler stored on window so we can remove previous handlers
+      // if init() is called multiple times (avoids duplicate listeners).
+      try {
+        if (window.__echarts_resize_handler) {
+          window.removeEventListener('resize', window.__echarts_resize_handler);
+        }
+      } catch(e) {}
+      window.__echarts_resize_handler = function() {
+        try {
+          var _chart = echarts.getInstanceByDom(document.getElementById('chart'));
+          if (_chart != null) {
+            _chart.resize();
+          }
+        } catch(e) {}
+      };
+      window.addEventListener('resize', window.__echarts_resize_handler);''';
+
   void init() async {
     final extensionsStr = this.widget.extensions.length > 0
         ? this
@@ -186,9 +204,7 @@ class EchartsState extends State<Echarts> with WidgetsBindingObserver {
     });
       chart.setOption(option, true);
       Messager.postMessage(JSON.stringify({'id':chart.id, 'desc':'正在加载' ,'type':1})); 
-      window.onresize  = ()=>{
-         chart.resize();
-     }
+      $resizeScript
     ''');
     if (widget.onLoad != null) {
       widget.onLoad!(_controller);
