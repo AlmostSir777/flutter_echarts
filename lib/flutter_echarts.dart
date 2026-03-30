@@ -165,6 +165,24 @@ class EchartsState extends State<Echarts> with WidgetsBindingObserver {
     }
   }
 
+  static const String resizeScript = '''
+   // Use a named handler stored on window so we can remove previous handlers
+      // if init() is called multiple times (avoids duplicate listeners).
+      try {
+        if (window.__echarts_resize_handler) {
+          window.removeEventListener('resize', window.__echarts_resize_handler);
+        }
+      } catch(e) {}
+      window.__echarts_resize_handler = function() {
+        try {
+          var _chart = echarts.getInstanceByDom(document.getElementById('chart'));
+          if (_chart != null) {
+            _chart.resize();
+          }
+        } catch(e) {}
+      };
+      window.addEventListener('resize', window.__echarts_resize_handler);''';
+
   void init() async {
     final extensionsStr = this.widget.extensions.length > 0
         ? this
@@ -186,9 +204,7 @@ class EchartsState extends State<Echarts> with WidgetsBindingObserver {
     });
       chart.setOption(option, true);
       Messager.postMessage(JSON.stringify({'id':chart.id, 'desc':'正在加载' ,'type':1})); 
-      window.onresize  = ()=>{
-         chart.resize();
-     }
+      $resizeScript
     ''');
     if (widget.onLoad != null) {
       widget.onLoad!(_controller);
@@ -199,7 +215,7 @@ class EchartsState extends State<Echarts> with WidgetsBindingObserver {
     final themeStr = _isDark == true ? '\'dark\'' : '\'light\'';
     await _controller.runJavaScript('''
       var chart = echarts.getInstanceByDom(document.getElementById('chart'));
-      if (chart != null) {
+      if (chart !== undefined && chart !== null) {
          chart.dispose();
       }
       chart = echarts.init(document.getElementById('chart'),  $themeStr);
@@ -212,64 +228,36 @@ class EchartsState extends State<Echarts> with WidgetsBindingObserver {
   }
 
   Set<Factory<OneSequenceGestureRecognizer>> getGestureRecognizers() {
-    Set<Factory<OneSequenceGestureRecognizer>> set = Set();
-    if (this.widget.captureAllGestures ||
-        this.widget.captureHorizontalGestures) {
-      set.add(Factory<HorizontalDragGestureRecognizer>(() {
-        return HorizontalDragGestureRecognizer()
-          ..onStart = (DragStartDetails details) {}
-          ..onUpdate = (DragUpdateDetails details) {}
-          ..onDown = (DragDownDetails details) {}
-          ..onCancel = () {}
-          ..onEnd = (DragEndDetails details) {};
-      }));
+    final set = <Factory<OneSequenceGestureRecognizer>>{};
+
+    if (widget.captureAllGestures || widget.captureHorizontalGestures) {
+      set.add(Factory<HorizontalDragGestureRecognizer>(
+        () => HorizontalDragGestureRecognizer(),
+      ));
     }
-    if (this.widget.captureAllGestures || this.widget.captureVerticalGestures) {
+
+    if (widget.captureAllGestures || widget.captureVerticalGestures) {
+      set.add(Factory<VerticalDragGestureRecognizer>(
+        () => VerticalDragGestureRecognizer(),
+      ));
+    }
+
+    if (widget.captureAllGestures ||
+        widget.captureHorizontalGestures ||
+        widget.captureVerticalGestures) {
+      set.add(Factory<PanGestureRecognizer>(() => PanGestureRecognizer()));
+    }
+
+    if (widget.captureAllGestures) {
       set
-        ..add(Factory<VerticalDragGestureRecognizer>(() {
-          return VerticalDragGestureRecognizer()
-            ..onStart = (DragStartDetails details) {
-              print(details.kind);
-            }
-            ..onUpdate = (DragUpdateDetails details) {}
-            ..onDown = (DragDownDetails details) {}
-            ..onCancel = () {}
-            ..onEnd = (DragEndDetails details) {};
-        }))
-        ..add(
-          Factory<PanGestureRecognizer>(
-            () => PanGestureRecognizer(),
-          ),
-        )
-        ..add(
-          Factory<ForcePressGestureRecognizer>(
-            () => ForcePressGestureRecognizer(),
-          ),
-        )
-        ..add(
-          Factory<EagerGestureRecognizer>(
-            () => EagerGestureRecognizer(),
-          ),
-        )
-        ..add(
-          Factory<LongPressGestureRecognizer>(
-            () => LongPressGestureRecognizer(),
-          ),
-        );
+        ..add(Factory<LongPressGestureRecognizer>(
+          () => LongPressGestureRecognizer(),
+        ))
+        ..add(Factory<ForcePressGestureRecognizer>(
+          () => ForcePressGestureRecognizer(),
+        ));
     }
-//     set.add(Factory<LongPressGestureRecognizer>(() {
-//       return LongPressGestureRecognizer()
-//         ..onLongPressDown = (value) async {
-//           String? base64 = await _controller?.runJavascriptReturningResult('''
-// var base64 = chart.getDataURL({
-//             pixelRatio: 2,
-//             backgroundColor: '#fff'
-//         });
-//          Messager.postMessage(JSON.stringify({'id':chart.id, 'baseStr':base64}));
-// ''');
-//           log(base64 ?? '');
-//         };
-//     }));
+
     return set;
   }
 
